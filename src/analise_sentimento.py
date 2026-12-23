@@ -1,16 +1,14 @@
 """Classe que faz a análise de sentimento com base em regras e num léxico."""
 
-# Limites a partir dos quais um sentimento é considerado "muito".
 LIMITE_MUITO_POSITIVO = 3
 LIMITE_MUITO_NEGATIVO = -3
-
 
 class AnaliseSentimento:
     """Guarda o léxico de sentimento e calcula o sentimento dos textos."""
 
     def __init__(self, caminho):
-        self.__palavras_positivas = {}  # palavra: pontuação (acima de 0)
-        self.__palavras_negativas = {}  # palavra: pontuação (abaixo de 0)
+        self.__palavras_positivas = {}
+        self.__palavras_negativas = {}
         self.__palavras_negacao = []
         self.__caminho = caminho
 
@@ -19,8 +17,6 @@ class AnaliseSentimento:
         return (str(len(self.__palavras_positivas)) + " palavras positivas, "
                 + str(len(self.__palavras_negativas)) + " negativas e "
                 + str(len(self.__palavras_negacao)) + " de negação")
-
-    # ----- Getters e setters -----
 
     def get_palavras_positivas(self):
         return self.__palavras_positivas
@@ -40,12 +36,9 @@ class AnaliseSentimento:
     def set_palavras_negacao(self, palavras):
         self.__palavras_negacao = palavras
 
-    # ----- Leitura do ficheiro -----
-
     def carregar(self):
         """Lê o léxico, dividido em palavras positivas, negativas e de negação."""
         try:
-            # "utf-8-sig" também aceita ficheiros UTF-8 gravados com BOM
             with open(self.__caminho, "r", encoding="utf-8-sig") as ficheiro:
                 linhas = ficheiro.readlines()
         except FileNotFoundError:
@@ -61,7 +54,7 @@ class AnaliseSentimento:
         positivas = {}
         negativas = {}
         negacao = []
-        tipo = ""  # secção do ficheiro que está a ser lida
+        tipo = ""
         for linha in linhas:
             linha = linha.strip().lower()
             if linha == "":
@@ -70,12 +63,11 @@ class AnaliseSentimento:
                 tipo = "positivas"
             elif linha.startswith("palavras negativas"):
                 tipo = "negativas"
-            elif linha.startswith("palavras de nega"):  # "negação" ou "negacao"
+            elif linha.startswith("palavras de nega"):
                 tipo = "negacao"
             elif tipo == "negacao":
                 negacao.append(linha)
             else:
-                # As outras linhas têm o formato "palavra: pontuação"
                 partes = linha.split(":")
                 try:
                     palavra = partes[0].strip()
@@ -92,8 +84,6 @@ class AnaliseSentimento:
         self.set_palavras_negativas(negativas)
         self.set_palavras_negacao(negacao)
 
-    # ----- Análise dos textos -----
-
     def calcular_pontuacao(self, texto):
         """Soma a pontuação das palavras do título e do corpo de um texto.
 
@@ -102,7 +92,7 @@ class AnaliseSentimento:
         """
         total = 0
         for frase in texto.separar_frases():
-            negacoes = 0  # negações desde a última palavra com pontuação
+            negacoes = 0
             for palavra in frase:
                 pontuacao = 0
                 if palavra in self.__palavras_negacao:
