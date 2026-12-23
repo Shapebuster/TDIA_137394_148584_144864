@@ -1,8 +1,6 @@
 """Classe que representa um texto carregado de um ficheiro .txt."""
 
-# Sinais que separam frases (uma negação só tem efeito até ao próximo sinal).
-SINAIS_DE_SEPARACAO = ".,;:!?…–—"
-
+SINAIS_DE_SEPARACAO = ".,;:!?...–—"
 
 class Texto:
     """Guarda os dados de um texto: id, nome do ficheiro, título, corpo e tamanho."""
@@ -17,8 +15,6 @@ class Texto:
     def __str__(self):
         """Formato de todas as listagens: <ID> | <Nome do ficheiro> | <Título>."""
         return str(self.__id) + " | " + self.__nome_ficheiro + " | " + self.__titulo
-
-    # ----- Getters -----
 
     def get_id(self):
         return self.__id
@@ -35,10 +31,6 @@ class Texto:
     def get_tamanho(self):
         return self.__tamanho
 
-    # ----- Setters -----
-    # O id não tem setter porque identifica o texto e não deve mudar.
-    # O tamanho também não, porque é sempre calculado a partir do corpo.
-
     def set_nome_ficheiro(self, nome_ficheiro):
         self.__nome_ficheiro = nome_ficheiro
 
@@ -49,8 +41,6 @@ class Texto:
         self.__corpo = corpo
         self.__tamanho = len(corpo)
 
-    # ----- Análise -----
-
     def separar_frases(self):
         """Divide o título e o corpo em frases, e cada frase em palavras.
 
@@ -59,8 +49,6 @@ class Texto:
         """
         conteudo = self.__titulo + ".\n" + self.__corpo
 
-        # Só ficam letras, algarismos e hífenes. Os sinais de separação passam
-        # todos a ponto final e o resto (aspas, parênteses...) passa a espaço.
         limpo = ""
         for caracter in conteudo.lower():
             if caracter.isalnum() or caracter == "-":
@@ -74,7 +62,7 @@ class Texto:
         for frase in limpo.split("."):
             palavras = []
             for palavra in frase.split():
-                palavra = palavra.strip("-")  # travessões colados, como em "-Olá"
+                palavra = palavra.strip("-")
                 if palavra != "":
                     palavras.append(palavra)
             if len(palavras) > 0:
