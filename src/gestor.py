@@ -6,14 +6,11 @@ from texto import Texto
 from palavras_proibidas import PalavrasProibidas
 from analise_sentimento import AnaliseSentimento
 
-# Caminhos calculados a partir deste ficheiro, para o programa funcionar
-# qualquer que seja a pasta de onde é corrido.
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PASTA_TEXTOS = os.path.join(RAIZ, "textos")
 PASTA_RELATORIOS = os.path.join(RAIZ, "relatorios")
 LEXICO_PROIBIDAS = os.path.join(RAIZ, "lexicos", "lexico_palavras_proibidas.txt")
 LEXICO_SENTIMENTO = os.path.join(RAIZ, "lexicos", "lexico_analise_sentimento.txt")
-
 
 class Gestor:
     """Carrega os dados e executa as opções pedidas pelo utilizador."""
@@ -30,8 +27,6 @@ class Gestor:
                 + str(len(proibidas)) + " palavras proibidas.\n"
                 + "Léxico de sentimento: " + str(self.__lexico_analise_sentimento) + ".")
 
-    # ----- Getters -----
-
     def get_lista_textos(self):
         return self.__lista_textos
 
@@ -40,8 +35,6 @@ class Gestor:
 
     def get_lexico_analise_sentimento(self):
         return self.__lexico_analise_sentimento
-
-    # ----- Carregamento dos dados -----
 
     def carregar_dados(self):
         """Carrega textos e léxicos. Devolve False se não existirem textos."""
@@ -56,7 +49,6 @@ class Gestor:
     def __carregar_textos(self):
         """Lê todos os ficheiros .txt da pasta de textos."""
         try:
-            # Ordenar os nomes garante os mesmos IDs em qualquer computador
             ficheiros = sorted(os.listdir(PASTA_TEXTOS))
         except FileNotFoundError:
             print("Erro: a pasta 'textos' não existe.")
@@ -92,8 +84,6 @@ class Gestor:
         id_texto = len(self.__lista_textos) + 1
         self.__lista_textos.append(Texto(id_texto, nome, titulo, corpo))
 
-    # ----- Listagem e pesquisa de textos -----
-
     def listar_textos(self):
         """Mostra todos os textos, no formato definido em Texto.__str__."""
         print("\nTextos disponíveis:")
@@ -116,8 +106,6 @@ class Gestor:
             print("Textos encontrados:")
             for texto in encontrados:
                 print(texto)
-
-    # ----- Processamento de um texto -----
 
     def __procurar_texto(self, id_texto):
         """Devolve o texto com o ID indicado, ou None se não existir."""
@@ -195,14 +183,12 @@ class Gestor:
         nome_relatorio = "relatório_" + str(texto.get_id()) + ".txt"
         caminho = os.path.join(PASTA_RELATORIOS, nome_relatorio)
         try:
-            os.makedirs(PASTA_RELATORIOS, exist_ok=True)  # cria a pasta se não existir
+            os.makedirs(PASTA_RELATORIOS, exist_ok=True)
             with open(caminho, "w", encoding="utf-8") as ficheiro:
                 ficheiro.write(conteudo)
             print("Relatório guardado em relatorios/" + nome_relatorio)
         except OSError:
             print("Erro: não foi possível guardar o relatório.")
-
-    # ----- Gestão das palavras proibidas -----
 
     def listar_palavras_proibidas(self):
         """Mostra todas as palavras proibidas do léxico."""
