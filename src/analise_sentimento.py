@@ -1,10 +1,7 @@
-"""Classe que faz a análise de sentimento com base em regras e num léxico."""
-
 LIMITE_MUITO_POSITIVO = 3
 LIMITE_MUITO_NEGATIVO = -3
 
 class AnaliseSentimento:
-    """Guarda o léxico de sentimento e calcula o sentimento dos textos."""
 
     def __init__(self, caminho):
         self.__palavras_positivas = {}
@@ -13,7 +10,6 @@ class AnaliseSentimento:
         self.__caminho = caminho
 
     def __str__(self):
-        """Resumo do léxico carregado."""
         return (str(len(self.__palavras_positivas)) + " palavras positivas, "
                 + str(len(self.__palavras_negativas)) + " negativas e "
                 + str(len(self.__palavras_negacao)) + " de negação")
@@ -37,7 +33,6 @@ class AnaliseSentimento:
         self.__palavras_negacao = palavras
 
     def carregar(self):
-        """Lê o léxico, dividido em palavras positivas, negativas e de negação."""
         try:
             with open(self.__caminho, "r", encoding="utf-8-sig") as ficheiro:
                 linhas = ficheiro.readlines()
@@ -85,11 +80,6 @@ class AnaliseSentimento:
         self.set_palavras_negacao(negacao)
 
     def calcular_pontuacao(self, texto):
-        """Soma a pontuação das palavras do título e do corpo de um texto.
-
-        Uma palavra com um número ímpar de negações antes dela, na mesma frase,
-        troca de sinal: "mau" vale -1, mas "não é mau" vale 1.
-        """
         total = 0
         for frase in texto.separar_frases():
             negacoes = 0
@@ -110,7 +100,6 @@ class AnaliseSentimento:
         return total
 
     def classificar(self, pontuacao):
-        """Compara a pontuação total com os limites de cada sentimento."""
         if pontuacao >= LIMITE_MUITO_POSITIVO:
             return "Muito positivo"
         elif pontuacao > 0:
@@ -123,6 +112,5 @@ class AnaliseSentimento:
             return "Muito negativo"
 
     def analisar_sentimento(self, texto):
-        """Devolve o sentimento de um texto e a pontuação que lhe deu origem."""
         pontuacao = self.calcular_pontuacao(texto)
         return self.classificar(pontuacao), pontuacao
