@@ -1,9 +1,6 @@
-"""Classe que representa um texto carregado de um ficheiro .txt."""
-
 SINAIS_DE_SEPARACAO = ".,;:!?...–—"
 
 class Texto:
-    """Guarda os dados de um texto: id, nome do ficheiro, título, corpo e tamanho."""
 
     def __init__(self, id_texto, nome_ficheiro, titulo, corpo):
         self.__id = id_texto
@@ -13,7 +10,6 @@ class Texto:
         self.__tamanho = len(corpo)
 
     def __str__(self):
-        """Formato de todas as listagens: <ID> | <Nome do ficheiro> | <Título>."""
         return str(self.__id) + " | " + self.__nome_ficheiro + " | " + self.__titulo
 
     def get_id(self):
@@ -42,11 +38,6 @@ class Texto:
         self.__tamanho = len(corpo)
 
     def separar_frases(self):
-        """Divide o título e o corpo em frases, e cada frase em palavras.
-
-        Devolve uma matriz (lista de listas): cada linha é uma frase e cada
-        elemento é uma palavra em minúsculas e sem pontuação.
-        """
         conteudo = self.__titulo + ".\n" + self.__corpo
 
         limpo = ""
