@@ -1,5 +1,3 @@
-"""Classe central do sistema: gere os textos e os léxicos."""
-
 import os
 
 from texto import Texto
@@ -13,7 +11,6 @@ LEXICO_PROIBIDAS = os.path.join(RAIZ, "lexicos", "lexico_palavras_proibidas.txt"
 LEXICO_SENTIMENTO = os.path.join(RAIZ, "lexicos", "lexico_analise_sentimento.txt")
 
 class Gestor:
-    """Carrega os dados e executa as opções pedidas pelo utilizador."""
 
     def __init__(self):
         self.__lista_textos = []
@@ -21,7 +18,6 @@ class Gestor:
         self.__lexico_analise_sentimento = AnaliseSentimento(LEXICO_SENTIMENTO)
 
     def __str__(self):
-        """Resumo dos dados carregados, mostrado no arranque do programa."""
         proibidas = self.__lexico_palavras_proibidas.get_palavras_proibidas()
         return ("Dados carregados: " + str(len(self.__lista_textos)) + " textos e "
                 + str(len(proibidas)) + " palavras proibidas.\n"
@@ -37,7 +33,6 @@ class Gestor:
         return self.__lexico_analise_sentimento
 
     def carregar_dados(self):
-        """Carrega textos e léxicos. Devolve False se não existirem textos."""
         self.__carregar_textos()
         if len(self.__lista_textos) == 0:
             print("Não existem textos. O programa vai terminar.")
@@ -47,7 +42,6 @@ class Gestor:
         return True
 
     def __carregar_textos(self):
-        """Lê todos os ficheiros .txt da pasta de textos."""
         try:
             ficheiros = sorted(os.listdir(PASTA_TEXTOS))
         except FileNotFoundError:
@@ -61,7 +55,6 @@ class Gestor:
                 self.__carregar_texto(nome)
 
     def __carregar_texto(self, nome):
-        """Lê um ficheiro: a primeira linha é o título e o resto é o corpo."""
         caminho = os.path.join(PASTA_TEXTOS, nome)
         try:
             with open(caminho, "r", encoding="utf-8-sig") as ficheiro:
@@ -85,13 +78,11 @@ class Gestor:
         self.__lista_textos.append(Texto(id_texto, nome, titulo, corpo))
 
     def listar_textos(self):
-        """Mostra todos os textos, no formato definido em Texto.__str__."""
         print("\nTextos disponíveis:")
         for texto in self.__lista_textos:
             print(texto)
 
     def pesquisar_textos(self):
-        """Lista os textos com a palavra-chave no título ou no corpo."""
         chave = input("Palavra-chave: ").strip().lower()
         if chave == "":
             print("Palavra vazia.")
@@ -108,14 +99,12 @@ class Gestor:
                 print(texto)
 
     def __procurar_texto(self, id_texto):
-        """Devolve o texto com o ID indicado, ou None se não existir."""
         for texto in self.__lista_textos:
             if texto.get_id() == id_texto:
                 return texto
         return None
 
     def processar_texto(self):
-        """Pede o ID de um texto e mostra o menu desse texto."""
         self.listar_textos()
         try:
             id_escolhido = int(input("ID do texto: "))
@@ -148,7 +137,6 @@ class Gestor:
                 print("Opção inválida. Tente novamente.")
 
     def __mostrar_menu_texto(self, texto):
-        """Mostra a informação do texto e as opções disponíveis para ele."""
         print("\n--- GESTOR DE CONTEUDOS TEXTUAIS ---")
         print("Texto:")
         print(texto)
@@ -161,7 +149,6 @@ class Gestor:
         print("6) Voltar ao menu inicial")
 
     def criar_relatorio(self, texto):
-        """Mostra o relatório completo de um texto e guarda-o num ficheiro."""
         encontradas = self.__lexico_palavras_proibidas.analisar_texto(texto)
         sentimento, pontuacao = self.__lexico_analise_sentimento.analisar_sentimento(texto)
 
@@ -191,21 +178,17 @@ class Gestor:
             print("Erro: não foi possível guardar o relatório.")
 
     def listar_palavras_proibidas(self):
-        """Mostra todas as palavras proibidas do léxico."""
         print(self.__lexico_palavras_proibidas)
 
     def adicionar_palavra_proibida(self):
-        """Pede uma palavra e acrescenta-a ao léxico."""
         palavra = input("Nova palavra proibida: ")
         self.__lexico_palavras_proibidas.adicionar_palavra(palavra)
 
     def editar_palavras_proibidas(self):
-        """Pede uma palavra que já existe e troca-a por outra."""
         antiga = input("Palavra a editar: ")
         nova = input("Nova palavra: ")
         self.__lexico_palavras_proibidas.editar_palavra(antiga, nova)
 
     def apagar_palavra_proibida(self):
-        """Pede uma palavra e apaga-a do léxico."""
         palavra = input("Palavra a apagar: ")
         self.__lexico_palavras_proibidas.remover_palavra(palavra)
