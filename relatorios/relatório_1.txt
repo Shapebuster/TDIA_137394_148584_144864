@@ -1,0 +1,8 @@
+Relatório do Texto
+Nome do ficheiro: aviso_biblioteca.txt
+ID: 1
+Título: Horário da biblioteca
+Tamanho: 148 caracteres
+Palavras proibidas (ocorrências):
+Nenhuma
+Análise de sentimento: Neutro (pontuação total: 0)

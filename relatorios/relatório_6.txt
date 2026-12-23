@@ -1,0 +1,8 @@
+Relatório do Texto
+Nome do ficheiro: exemplo1.txt
+ID: 6
+Título: Os Lusíadas
+Tamanho: 67 caracteres
+Palavras proibidas (ocorrências):
+Nenhuma
+Análise de sentimento: Muito positivo (pontuação total: 3)

@@ -1,0 +1,10 @@
+Relatório do Texto
+Nome do ficheiro: comentario_ofensivo.txt
+ID: 2
+Título: Comentário a uma notícia
+Tamanho: 81 caracteres
+Palavras proibidas (ocorrências):
+- porcaria: 2
+- ódio: 1
+- idiota: 1
+Análise de sentimento: Muito negativo (pontuação total: -9)

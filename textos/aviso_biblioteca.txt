@@ -1,0 +1,5 @@
+Horário da biblioteca
+
+A biblioteca abre às 9h e fecha às 20h, de segunda a sexta.
+Ao sábado funciona só de manhã.
+Os livros podem ser renovados no balcão ou por telefone.

@@ -1,0 +1,8 @@
+Relatório do Texto
+Nome do ficheiro: critica_serie.txt
+ID: 5
+Título: O último episódio
+Tamanho: 152 caracteres
+Palavras proibidas (ocorrências):
+Nenhuma
+Análise de sentimento: Muito positivo (pontuação total: 10)

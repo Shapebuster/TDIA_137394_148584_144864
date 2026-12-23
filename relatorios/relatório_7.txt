@@ -1,0 +1,10 @@
+Relatório do Texto
+Nome do ficheiro: exemplo2.txt
+ID: 7
+Título: Notícia de teste
+Tamanho: 57 caracteres
+Palavras proibidas (ocorrências):
+- ódio: 1
+- violência: 1
+- porcaria: 1
+Análise de sentimento: Muito negativo (pontuação total: -8)

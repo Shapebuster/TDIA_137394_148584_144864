@@ -1,0 +1,8 @@
+Relatório do Texto
+Nome do ficheiro: comentario_tiktok.txt
+ID: 3
+Título: Comentário a um TikTok
+Tamanho: 47 caracteres
+Palavras proibidas (ocorrências):
+Nenhuma
+Análise de sentimento: Negativo (pontuação total: -2)

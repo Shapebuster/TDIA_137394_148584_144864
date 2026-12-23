@@ -1,0 +1,8 @@
+Relatório do Texto
+Nome do ficheiro: critica_restaurante.txt
+ID: 4
+Título: Jantar no restaurante do bairro
+Tamanho: 95 caracteres
+Palavras proibidas (ocorrências):
+Nenhuma
+Análise de sentimento: Positivo (pontuação total: 2)
