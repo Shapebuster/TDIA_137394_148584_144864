@@ -1,15 +1,11 @@
-"""Ponto de entrada do programa: menu principal do gestor de conteúdos textuais."""
-
 from gestor import Gestor
 
 class Main:
-    """Controla o fluxo principal: mostra o menu, lê a opção e chama o Gestor."""
 
     def __init__(self):
         self.__gestor = Gestor()
 
     def mostrar_menu(self):
-        """Mostra as opções do menu principal."""
         print("\n--- GESTOR DE CONTEUDOS TEXTUAIS ---")
         print()
         print("1) Listar textos")
@@ -22,7 +18,6 @@ class Main:
         print("0) Sair")
 
     def executar_opcao(self, opcao):
-        """Chama o método do Gestor que corresponde à opção escolhida."""
         if opcao == "1":
             self.__gestor.listar_textos()
         elif opcao == "2":
@@ -43,7 +38,6 @@ class Main:
             print("Opção inválida. Tente novamente.")
 
     def executar(self):
-        """Carrega os dados e repete o menu até o utilizador escolher Sair."""
         if not self.__gestor.carregar_dados():
             return
         print(self.__gestor)
