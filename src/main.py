@@ -2,7 +2,6 @@
 
 from gestor import Gestor
 
-
 class Main:
     """Controla o fluxo principal: mostra o menu, lê a opção e chama o Gestor."""
 
@@ -54,10 +53,8 @@ class Main:
             opcao = input("Escolha uma opção: ").strip()
             self.executar_opcao(opcao)
 
-
 if __name__ == "__main__":
     try:
         Main().executar()
     except (KeyboardInterrupt, EOFError):
-        # Ctrl+C ou fim da entrada: termina sem mostrar um erro do Python
         print("\nPrograma interrompido.")
